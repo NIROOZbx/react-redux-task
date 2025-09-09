@@ -1,7 +1,14 @@
-import {createStore} from 'redux'
+import {createStore,applyMiddleware,compose } from 'redux'
+import { thunk } from 'redux-thunk';
 
+
+import { userReducer } from './userReducer';
 import counter from './counter'
 
+const composeEnhancers =
+  (typeof window !== "undefined" &&
+    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) ||
+  compose;
 
-export const store=createStore(counter)
+export const store=createStore(userReducer,composeEnhancers(applyMiddleware(thunk)))
 
